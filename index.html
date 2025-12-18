@@ -1,91 +1,78 @@
 <!DOCTYPE html>
-<div class="question"><p>19. Inbreeding results in:</p>
-<label><input type="radio" name="q19" value="1"> Reduced genetic variation</label>
-<label><input type="radio" name="q19" value="0"> Increased heterozygosity</label>
-<label><input type="radio" name="q19" value="0"> Hybrid vigour</label>
-<label><input type="radio" name="q19" value="0"> Better adaptability</label>
-</div>
+.question { margin-bottom:18px; }
+.question p { font-weight:bold; }
+label { display:block; margin:6px 0; cursor:pointer; }
+button { background:#2563eb; color:white; border:none; padding:12px 22px; font-size:16px; border-radius:8px; cursor:pointer; }
+button:hover { background:#1e40af; }
+#result { margin-top:25px; padding:15px; background:#e0f2fe; border-radius:8px; font-size:18px; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Topic 3: Variation – Objective Quiz</h1>
+<p><strong>Instructions:</strong> Answer all questions. Each question carries 1 mark. Your score will be shown at the end.</p>
 
 
-<div class="question"><p>20. Outbreeding produces offspring with:</p>
-<label><input type="radio" name="q20" value="1"> Hybrid vigour</label>
-<label><input type="radio" name="q20" value="0"> Increased homozygosity</label>
-<label><input type="radio" name="q20" value="0"> Reduced fitness</label>
-<label><input type="radio" name="q20" value="0"> Sterility only</label>
-</div>
+<form id="quizForm">
 
 
-<div class="question"><p>21. Speciation is the process of:</p>
-<label><input type="radio" name="q21" value="1"> Formation of new species</label>
-<label><input type="radio" name="q21" value="0"> Artificial selection</label>
-<label><input type="radio" name="q21" value="0"> Environmental variation</label>
-<label><input type="radio" name="q21" value="0"> Mutation only</label>
-</div>
+<!-- Q1–Q25 -->
+<script>
+const questions = [
+['What is variation?',['Differences between species','Differences among individuals of the same species','Environmental differences only','Differences between populations only'],1],
+['Which is NOT a characteristic of variation?',['Morphology','Physiology','Habitat','Behaviour'],2],
+['Continuous variation shows:',['Distinct phenotypes','Gradual differences','Single gene control','No environmental influence'],1],
+['Which shows continuous variation?',['Blood group','Gender','Body weight','Tongue rolling'],2],
+['Discontinuous variation is controlled by:',['Many genes','Single gene','Environment only','Polygenes + environment'],1],
+['Continuous variation produces a:',['Discrete curve','Normal distribution curve','Pie chart','Bar chart'],1],
+['Crossing over occurs during:',['Metaphase I','Prophase I','Anaphase I','Telophase I'],1],
+['Independent assortment occurs during:',['Prophase I','Metaphase I','Metaphase II','Fertilization'],1],
+['Random fusion of gametes increases variation because:',['Gametes identical','Any sperm may fuse with any ovum','No meiosis occurs','No segregation'],1],
+['Example of gene mutation:',['Down syndrome','Turner syndrome','Sickle cell anaemia','Polyploidy'],2],
+['Environmental variation is:',['Heritable','Not heritable','Single gene','Discontinuous'],1],
+['Hydrangea flower colour depends on:',['Chromosome number','Gene mutation','Soil pH','Crossing over'],2],
+['Natural selection is:',['Human breeding','Random allele change','Differential survival due to heritable traits','Environmental variation'],2],
+['Which favours intermediate phenotypes?',['Directional','Disruptive','Stabilizing','Artificial'],2],
+['Directional selection occurs when:',['Environment stable','Both extremes favoured','Environment changes toward one extreme','No variation'],2],
+['Example of directional selection:',['Birth weight','Peppered moth','Blood group','Seed cracker finch'],1],
+['Disruptive selection:',['Reduces variation','Favours intermediates','Increases variation','Occurs in stable environment'],2],
+['Artificial selection is carried out by:',['Predators','Climate','Humans','Chance'],2],
+['Inbreeding results in:',['Hybrid vigour','Reduced genetic variation','Increased heterozygosity','Better adaptation'],1],
+['Outbreeding produces:',['Reduced fitness','Sterile offspring only','Hybrid vigour','Homozygosity'],2],
+['Speciation is the process of:',['Mutation','Artificial selection','Formation of new species','Environmental variation'],2],
+['Biological species concept is based on:',['Physical similarity','Habitat','Ability to interbreed','Chromosome number'],2],
+['Which is a prezygotic barrier?',['Hybrid inviability','Hybrid infertility','Temporal isolation','Hybrid breakdown'],2],
+['Genetic drift mainly affects:',['Large populations','Small populations','Stable environments','Artificial selection'],1],
+['Adaptive radiation refers to:',['Inbreeding','Random allele change','Formation of many species from one ancestor','Stabilizing selection'],2]
+];
 
 
-<div class="question"><p>22. Biological species concept is based on:</p>
-<label><input type="radio" name="q22" value="1"> Ability to interbreed and produce fertile offspring</label>
-<label><input type="radio" name="q22" value="0"> Physical similarity</label>
-<label><input type="radio" name="q22" value="0"> Habitat only</label>
-<label><input type="radio" name="q22" value="0"> Chromosome number</label>
-</div>
-
-
-<div class="question"><p>23. Which is a prezygotic barrier?</p>
-<label><input type="radio" name="q23" value="1"> Temporal isolation</label>
-<label><input type="radio" name="q23" value="0"> Hybrid inviability</label>
-<label><input type="radio" name="q23" value="0"> Hybrid infertility</label>
-<label><input type="radio" name="q23" value="0"> Hybrid breakdown</label>
-</div>
-
-
-<div class="question"><p>24. Genetic drift occurs mainly in:</p>
-<label><input type="radio" name="q24" value="1"> Small populations</label>
-<label><input type="radio" name="q24" value="0"> Large populations</label>
-<label><input type="radio" name="q24" value="0"> Stable environments</label>
-<label><input type="radio" name="q24" value="0"> Artificial selection</label>
-</div>
-
-
-<div class="question"><p>25. Adaptive radiation refers to:</p>
-<label><input type="radio" name="q25" value="1"> Formation of many species from one ancestor</label>
-<label><input type="radio" name="q25" value="0"> Random allele changes</label>
-<label><input type="radio" name="q25" value="0"> Inbreeding</label>
-<label><input type="radio" name="q25" value="0"> Stabilizing selection</label>
-</div>
+questions.forEach((q,i)=>{
+document.write(`<div class='question'><p>${i+1}. ${q[0]}</p>`);
+q[1].forEach((opt,j)=>{
+document.write(`<label><input type='radio' name='q${i}' value='${j}'> ${opt}</label>`);
+});
+document.write(`</div>`);
+});
+</script>
 
 
 <button type="button" onclick="checkAnswers()">Submit Quiz</button>
 </form>
 
 
-<div id="result" class="result" style="display:none;"></div>
+<div id="result"></div>
 </div>
 
 
 <script>
-function checkAnswers() {
-const form = document.getElementById('quizForm');
+function checkAnswers(){
 let score = 0;
-const total = 25;
-
-
-for (let i = 1; i <= total; i++) {
-const q = form['q' + i];
-if (q) {
-for (let option of q) {
-if (option.checked && option.value === '1') {
-score++;
-}
-}
-}
-}
-
-
-const resultDiv = document.getElementById('result');
-resultDiv.style.display = 'block';
-resultDiv.innerHTML = `Your Score: ${score} / ${total}`;
-resultDiv.scrollIntoView({ behavior: 'smooth' });
+questions.forEach((q,i)=>{
+const selected = document.querySelector(`input[name='q${i}']:checked`);
+if(selected && parseInt(selected.value) === q[2]) score++;
+});
+document.getElementById('result').innerText = 'Your Score: ' + score + ' / 25';
 }
 </script>
 </body>
