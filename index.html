@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<div class="question"><p>19. Inbreeding results in:</p>
+<label><input type="radio" name="q19" value="1"> Reduced genetic variation</label>
+<label><input type="radio" name="q19" value="0"> Increased heterozygosity</label>
+<label><input type="radio" name="q19" value="0"> Hybrid vigour</label>
+<label><input type="radio" name="q19" value="0"> Better adaptability</label>
+</div>
+
+
+<div class="question"><p>20. Outbreeding produces offspring with:</p>
+<label><input type="radio" name="q20" value="1"> Hybrid vigour</label>
+<label><input type="radio" name="q20" value="0"> Increased homozygosity</label>
+<label><input type="radio" name="q20" value="0"> Reduced fitness</label>
+<label><input type="radio" name="q20" value="0"> Sterility only</label>
+</div>
+
+
+<div class="question"><p>21. Speciation is the process of:</p>
+<label><input type="radio" name="q21" value="1"> Formation of new species</label>
+<label><input type="radio" name="q21" value="0"> Artificial selection</label>
+<label><input type="radio" name="q21" value="0"> Environmental variation</label>
+<label><input type="radio" name="q21" value="0"> Mutation only</label>
+</div>
+
+
+<div class="question"><p>22. Biological species concept is based on:</p>
+<label><input type="radio" name="q22" value="1"> Ability to interbreed and produce fertile offspring</label>
+<label><input type="radio" name="q22" value="0"> Physical similarity</label>
+<label><input type="radio" name="q22" value="0"> Habitat only</label>
+<label><input type="radio" name="q22" value="0"> Chromosome number</label>
+</div>
+
+
+<div class="question"><p>23. Which is a prezygotic barrier?</p>
+<label><input type="radio" name="q23" value="1"> Temporal isolation</label>
+<label><input type="radio" name="q23" value="0"> Hybrid inviability</label>
+<label><input type="radio" name="q23" value="0"> Hybrid infertility</label>
+<label><input type="radio" name="q23" value="0"> Hybrid breakdown</label>
+</div>
+
+
+<div class="question"><p>24. Genetic drift occurs mainly in:</p>
+<label><input type="radio" name="q24" value="1"> Small populations</label>
+<label><input type="radio" name="q24" value="0"> Large populations</label>
+<label><input type="radio" name="q24" value="0"> Stable environments</label>
+<label><input type="radio" name="q24" value="0"> Artificial selection</label>
+</div>
+
+
+<div class="question"><p>25. Adaptive radiation refers to:</p>
+<label><input type="radio" name="q25" value="1"> Formation of many species from one ancestor</label>
+<label><input type="radio" name="q25" value="0"> Random allele changes</label>
+<label><input type="radio" name="q25" value="0"> Inbreeding</label>
+<label><input type="radio" name="q25" value="0"> Stabilizing selection</label>
+</div>
+
+
+<button type="button" onclick="checkAnswers()">Submit Quiz</button>
+</form>
+
+
+<div id="result" class="result" style="display:none;"></div>
+</div>
+
+
+<script>
+function checkAnswers() {
+const form = document.getElementById('quizForm');
+let score = 0;
+const total = 25;
+
+
+for (let i = 1; i <= total; i++) {
+const q = form['q' + i];
+if (q) {
+for (let option of q) {
+if (option.checked && option.value === '1') {
+score++;
+}
+}
+}
+}
+
+
+const resultDiv = document.getElementById('result');
+resultDiv.style.display = 'block';
+resultDiv.innerHTML = `Your Score: ${score} / ${total}`;
+resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
